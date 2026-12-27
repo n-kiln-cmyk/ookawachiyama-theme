@@ -309,3 +309,32 @@ add_action('wp_head', function () {
 	}
 	if ($d) echo '<meta name="description" content="' . esc_attr($d) . '">' . "\n";
 }, 1);
+
+// 年末年始の休館のお知らせ（2026–2027）を一度だけ投稿する。以後は管理画面で普通の投稿として直せる
+add_action('init', function () {
+	if (!post_type_exists('news') || get_option('ok_post_newyear2027')) return;
+	// 同時アクセスでの二重投稿を防ぐ（add_option は重複時も成功を返すことがあるため、INSERT IGNORE で先着1件だけ通す）
+	global $wpdb;
+	$got = $wpdb->query("INSERT IGNORE INTO `$wpdb->options` (`option_name`, `option_value`, `autoload`) VALUES ('ok_post_newyear2027', 'start', 'on')");
+	wp_cache_delete('notoptions', 'options'); wp_cache_delete('alloptions', 'options');
+	if (1 !== (int) $got) return;
+	$admin = get_users(['role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'fields' => 'ID']);
+	$body = '<p>伊万里鍋島焼会館は、下記の期間を休館いたします。</p>' . "\n"
+		. '<p>休館期間：2026年12月29日（火）〜2027年1月3日（日）<br>営業開始：2027年1月4日（月）9:00</p>' . "\n"
+		. '<p>窯元の年末年始の営業は、各窯元により異なります。お出かけの前に、各窯元へお問い合わせください。<br><a href="' . esc_url(home_url('/pottery/')) . '">窯元一覧 →</a></p>' . "\n"
+		. '<p>大川内山の町並みは、休館中も散策いただけます。<br>本年も大川内山へお越しいただき、ありがとうございました。</p>';
+	$id = wp_insert_post(['post_type' => 'news', 'post_status' => 'publish', 'post_name' => 'newyear-2027', 'post_author' => $admin ? (int) $admin[0] : 1,
+		'post_title' => '2026–2027年 年末年始の休館のお知らせ', 'post_content' => $body]);
+	if ($id && !is_wp_error($id)) {
+		if (taxonomy_exists('news_cat') && ($t = get_term_by('slug', 'info', 'news_cat'))) wp_set_object_terms($id, [(int) $t->term_id], 'news_cat');
+		update_option('ok_post_newyear2027', $id);
+	}
+}, 99);
+
+// 過去の「年末年始の営業のお知らせ」には、新しい案内への1行を先頭に出す
+add_filter('the_content', function ($c) {
+	if (!is_singular('news') || !in_the_loop() || !is_main_query() || get_the_title() !== '年末年始の営業のお知らせ' || (int) get_the_date('Y') > 2025) return $c;
+	$id = (int) get_option('ok_post_newyear2027');
+	if (!$id || get_post_status($id) !== 'publish') return $c;
+	return '<p>過去のお知らせです。2026–2027年の休館日は<a href="' . esc_url(get_permalink($id)) . '">こちら</a></p>' . $c;
+}, 20);
