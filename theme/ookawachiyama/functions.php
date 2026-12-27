@@ -202,11 +202,24 @@ function ok_default_menu($args) {
 // 窯元マップ（Leaflet＋OpenStreetMap、APIキー不要）
 add_action('wp_enqueue_scripts', function () {
 	if (!is_post_type_archive('pottery')) return;
-	wp_enqueue_style('leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', [], '1.9.4');
-	wp_enqueue_script('leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', [], '1.9.4', true);
-	wp_add_inline_script('leaflet', <<<'JS'
-document.addEventListener('DOMContentLoaded', function () {
-  var el = document.getElementById('kiln-map'); if (!el || !window.L) return;
+	// 地図の部品はテーマ内に置き、地図が画面に近づいてから読み込む（最初の表示を待たせない）
+	$dir = get_theme_file_uri('assets/leaflet/');
+	wp_add_inline_script('ookawachiyama', 'window.okLeaflet=' . wp_json_encode(['css' => $dir . 'leaflet.css?ver=1.9.4', 'js' => $dir . 'leaflet.js?ver=1.9.4']) . ';', 'before');
+	wp_add_inline_script('ookawachiyama', <<<'JS'
+(function () {
+  var el = document.getElementById('kiln-map'); if (!el) return;
+  function load() {
+    var css = document.createElement('link'), js = document.createElement('script'), n = 2;
+    var done = function () { if (!--n && window.L) draw(); };
+    css.rel = 'stylesheet'; css.href = okLeaflet.css; css.onload = css.onerror = done;
+    js.src = okLeaflet.js; js.onload = done;
+    document.head.appendChild(css); document.head.appendChild(js);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '800px 0px' });
+    io.observe(el);
+  } else load();
+  function draw() {
   var pins = JSON.parse(el.dataset.pins || '[]'); if (!pins.length) return;
   var map = L.map(el, { scrollWheelZoom: false });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
@@ -221,7 +234,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var cl = med(b.map(function (x) { return x[0]; })), cg = med(b.map(function (x) { return x[1]; }));
   var near = b.filter(function (x) { return Math.abs(x[0] - cl) < 0.006 && Math.abs(x[1] - cg) < 0.006; });
   map.fitBounds(near.length ? near : b, { padding: [24, 24], maxZoom: 18 });
-});
+  }
+})();
 JS
 	);
 });
