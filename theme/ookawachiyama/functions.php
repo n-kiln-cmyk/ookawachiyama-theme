@@ -344,3 +344,13 @@ function ok_shop_closed($url) {
 	$closed = ['ranzandaigo.theshop.jp' => 'https://ranzandaigo.theshop.jp/blog/2026/10/02/183711']; // 巒山窯・福岡大五窯（2026.10.2 発表、再開未定）
 	return $closed[(string) wp_parse_url((string) $url, PHP_URL_HOST)] ?? '';
 }
+
+// 市川冬山窯のショップ欄が空なら、公式のオンラインストア案内（器／香炉・美術品の2店の入口）を一度だけ入れる。以後は管理画面の「ショップ」欄で直せる
+add_action('init', function () {
+	if (get_option('ok_shop_touzan') || !post_type_exists('pottery') || !($p = get_page_by_path('touzan', OBJECT, 'pottery'))) return;
+	if (!ok_field('shop_url', $p->ID)) {
+		$u = 'https://touzan.jp/onlinestore/';
+		if (function_exists('update_field')) update_field('field_ok_shop', $u, $p->ID); else update_post_meta($p->ID, 'shop_url', $u);
+	}
+	update_option('ok_shop_touzan', 1);
+}, 99);
