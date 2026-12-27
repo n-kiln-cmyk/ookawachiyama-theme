@@ -276,3 +276,10 @@ add_action('wp_enqueue_scripts', function () {
 	if (ok_has_form()) return;
 	foreach (['google-recaptcha', 'wpcf7-recaptcha'] as $h) { wp_dequeue_script($h); wp_deregister_script($h); }
 }, 100);
+
+// 旧ページビルダーの記号だけが残り、中身を表示できない投稿は出さない（投稿そのものは残っている）
+add_action('template_redirect', function () {
+	$broken = [5354 => '/news/', 5791 => '/annual-events/']; // キッチンカー募集2026、秋祭り2026の出店申込
+	$id = is_singular() && !is_preview() ? get_queried_object_id() : 0;
+	if (isset($broken[$id]) && false !== strpos((string) get_post_field('post_content', $id), '[weluka')) { wp_safe_redirect(home_url($broken[$id]), 302); exit; }
+}, 1);
