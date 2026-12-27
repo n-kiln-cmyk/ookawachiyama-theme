@@ -1,0 +1,179 @@
+{
+ "key": "group_ok_front",
+ "title": "トップページ",
+ "fields": [
+  {
+   "key": "field_ok_tab_fv",
+   "label": "ファーストビュー",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_fv_img",
+   "label": "背景写真",
+   "name": "hero_image",
+   "type": "image",
+   "instructions": "動画がないとき・読み込み中に表示",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "medium"
+  },
+  {
+   "key": "field_ok_fv_video",
+   "label": "背景動画（PC用・横長）",
+   "name": "hero_video",
+   "type": "file",
+   "instructions": "無音で自動再生。mp4（H.264）、1920×1080・30MB前後まで",
+   "required": 0,
+   "return_format": "url",
+   "mime_types": "mp4"
+  },
+  {
+   "key": "field_ok_fv_video_sp",
+   "label": "背景動画（スマホ用・縦長）",
+   "name": "hero_video_sp",
+   "type": "file",
+   "instructions": "幅767px以下の画面で使う。未設定ならPC用を流す",
+   "required": 0,
+   "return_format": "url",
+   "mime_types": "mp4"
+  },
+  {
+   "key": "field_ok_tab_intro",
+   "label": "導入",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_intro_v",
+   "label": "縦書きの見出し",
+   "name": "intro_heading",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 2,
+   "new_lines": "",
+   "placeholder": "秘窯の里\n大川内山"
+  },
+  {
+   "key": "field_ok_intro_t",
+   "label": "本文",
+   "name": "intro_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 5,
+   "new_lines": ""
+  },
+  {
+   "key": "field_ok_tab_tour",
+   "label": "ツアー",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_tour_on",
+   "label": "ツアー欄を表示",
+   "name": "tour_show",
+   "type": "true_false",
+   "instructions": "",
+   "required": 0,
+   "ui": 1,
+   "default_value": 1
+  },
+  {
+   "key": "field_ok_tour_h",
+   "label": "見出し",
+   "name": "tour_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "placeholder": "窯元を巡る町歩き"
+  },
+  {
+   "key": "field_ok_tour_t",
+   "label": "説明",
+   "name": "tour_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 4,
+   "new_lines": ""
+  },
+  {
+   "key": "field_ok_tour_url",
+   "label": "申込URL",
+   "name": "tour_url",
+   "type": "url",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_ok_tour_cr",
+   "label": "実施・企画の表記",
+   "name": "tour_credit",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_ok_tab_acc",
+   "label": "アクセス",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_acc_park",
+   "label": "駐車場",
+   "name": "access_parking",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "placeholder": "無料（約250台）"
+  },
+  {
+   "key": "field_ok_acc_bus",
+   "label": "路線バス",
+   "name": "access_bus",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 2,
+   "new_lines": "",
+   "placeholder": "西肥バス 伊万里駅前行　おおよそ2時間に1本\n大川内山発の最終 16:33（平日・土日祝とも）"
+  }
+ ],
+ "location": [
+  [
+   {
+    "param": "page_type",
+    "operator": "==",
+    "value": "front_page"
+   }
+  ]
+ ],
+ "menu_order": 0,
+ "position": "acf_after_title",
+ "style": "seamless",
+ "label_placement": "left",
+ "instruction_placement": "field",
+ "hide_on_screen": [
+  "the_content",
+  "excerpt",
+  "discussion",
+  "comments",
+  "author",
+  "format",
+  "featured_image"
+ ],
+ "active": true,
+ "modified": 1795834612
+}

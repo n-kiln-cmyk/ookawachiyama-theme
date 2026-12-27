@@ -1,0 +1,38 @@
+{
+ "key": "group_ok_news",
+ "title": "お知らせ",
+ "fields": [
+  {
+   "key": "field_ok_nw_ev",
+   "label": "関連する行事",
+   "name": "related_event",
+   "type": "post_object",
+   "instructions": "選ぶと、その行事のページ下に自動で並ぶ",
+   "required": 0,
+   "post_type": [
+    "annual-events"
+   ],
+   "allow_null": 1,
+   "multiple": 0,
+   "return_format": "id",
+   "ui": 1
+  }
+ ],
+ "location": [
+  [
+   {
+    "param": "post_type",
+    "operator": "==",
+    "value": "news"
+   }
+  ]
+ ],
+ "menu_order": 0,
+ "position": "side",
+ "style": "default",
+ "label_placement": "top",
+ "instruction_placement": "field",
+ "hide_on_screen": [],
+ "active": true,
+ "modified": 1795745620
+}

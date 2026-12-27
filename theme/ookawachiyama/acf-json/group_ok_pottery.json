@@ -1,0 +1,378 @@
+{
+ "key": "group_ok_pottery",
+ "title": "窯元情報",
+ "fields": [
+  {
+   "key": "field_ok_tab_basic",
+   "label": "基本",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_kana",
+   "label": "よみがな",
+   "name": "kana",
+   "type": "text",
+   "instructions": "一覧の五十音順に使う。例：せさだとうようかんえもん",
+   "required": 1
+  },
+  {
+   "key": "field_ok_status",
+   "label": "掲載状態",
+   "name": "status",
+   "type": "select",
+   "instructions": "",
+   "required": 1,
+   "choices": {
+    "掲載中": "掲載中",
+    "休業中": "休業中",
+    "非公開": "非公開"
+   },
+   "default_value": "掲載中",
+   "return_format": "value",
+   "ui": 0
+  },
+  {
+   "key": "field_ok_intro_title",
+   "label": "紹介見出し",
+   "name": "intro_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_ok_intro",
+   "label": "紹介文",
+   "name": "intro",
+   "type": "textarea",
+   "instructions": "メイン写真は右の「アイキャッチ画像」で設定",
+   "required": 1,
+   "rows": 8,
+   "new_lines": ""
+  },
+  {
+   "key": "field_ok_tab_info",
+   "label": "店舗情報",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_showroom",
+   "label": "展示場住所",
+   "name": "showroom_address",
+   "type": "text",
+   "instructions": "「〒・佐賀県伊万里市」は自動で付く（乙→848-0025、丙→848-0026）",
+   "required": 1,
+   "placeholder": "大川内町乙1679-2"
+  },
+  {
+   "key": "field_ok_tel",
+   "label": "電話",
+   "name": "tel",
+   "type": "text",
+   "instructions": "",
+   "required": 1,
+   "placeholder": "0955-00-0000"
+  },
+  {
+   "key": "field_ok_hours",
+   "label": "営業時間",
+   "name": "hours",
+   "type": "text",
+   "instructions": "",
+   "required": 1,
+   "placeholder": "10:00〜17:00"
+  },
+  {
+   "key": "field_ok_holiday",
+   "label": "定休日",
+   "name": "holiday",
+   "type": "text",
+   "instructions": "",
+   "required": 1,
+   "placeholder": "月曜／不定休"
+  },
+  {
+   "key": "field_ok_rep",
+   "label": "代表者・窯主",
+   "name": "representative",
+   "type": "text",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_ok_email",
+   "label": "メール",
+   "name": "email",
+   "type": "email",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_ok_factory",
+   "label": "工場・別拠点",
+   "name": "factory",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "placeholder": "工場：大川内町丙335-2"
+  },
+  {
+   "key": "field_ok_lat",
+   "label": "地図の位置（緯度）",
+   "name": "lat",
+   "type": "number",
+   "instructions": "展示場の位置",
+   "required": 1,
+   "step": "any",
+   "placeholder": "33.2344"
+  },
+  {
+   "key": "field_ok_lng",
+   "label": "地図の位置（経度）",
+   "name": "lng",
+   "type": "number",
+   "instructions": "",
+   "required": 1,
+   "step": "any",
+   "placeholder": "129.8919"
+  },
+  {
+   "key": "field_ok_checked",
+   "label": "情報の確認日",
+   "name": "checked_on",
+   "type": "date_picker",
+   "instructions": "",
+   "required": 1,
+   "display_format": "Y年n月j日",
+   "return_format": "Y-m-d",
+   "first_day": 0
+  },
+  {
+   "key": "field_ok_tab_links",
+   "label": "リンク",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_site",
+   "label": "公式サイト",
+   "name": "site_url",
+   "type": "url",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_ok_shop",
+   "label": "ショップ",
+   "name": "shop_url",
+   "type": "url",
+   "instructions": "入れると一覧の「ショップあり」に出る",
+   "required": 0
+  },
+  {
+   "key": "field_ok_ig",
+   "label": "Instagram",
+   "name": "instagram",
+   "type": "url",
+   "instructions": "",
+   "required": 0
+  },
+  {
+   "key": "field_ok_tab_gallery",
+   "label": "ギャラリー",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_photo1",
+   "label": "写真1",
+   "name": "photo_1",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo2",
+   "label": "写真2",
+   "name": "photo_2",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo3",
+   "label": "写真3",
+   "name": "photo_3",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo4",
+   "label": "写真4",
+   "name": "photo_4",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo5",
+   "label": "写真5",
+   "name": "photo_5",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo6",
+   "label": "写真6",
+   "name": "photo_6",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo7",
+   "label": "写真7",
+   "name": "photo_7",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo8",
+   "label": "写真8",
+   "name": "photo_8",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo9",
+   "label": "写真9",
+   "name": "photo_9",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo10",
+   "label": "写真10",
+   "name": "photo_10",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo11",
+   "label": "写真11",
+   "name": "photo_11",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  },
+  {
+   "key": "field_ok_photo12",
+   "label": "写真12",
+   "name": "photo_12",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "25"
+   }
+  }
+ ],
+ "location": [
+  [
+   {
+    "param": "post_type",
+    "operator": "==",
+    "value": "pottery"
+   }
+  ]
+ ],
+ "menu_order": 0,
+ "position": "acf_after_title",
+ "style": "seamless",
+ "label_placement": "left",
+ "instruction_placement": "field",
+ "hide_on_screen": [
+  "the_content",
+  "excerpt",
+  "discussion",
+  "comments",
+  "trackbacks",
+  "format",
+  "tags",
+  "send-trackbacks"
+ ],
+ "active": true,
+ "modified": 1795837718
+}

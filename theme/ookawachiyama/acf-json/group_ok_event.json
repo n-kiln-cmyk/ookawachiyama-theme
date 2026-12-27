@@ -1,0 +1,428 @@
+{
+ "key": "group_ok_event",
+ "title": "年中行事",
+ "fields": [
+  {
+   "key": "field_ok_tab_ev_basic",
+   "label": "開催情報",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_ev_start",
+   "label": "今年の開催開始日",
+   "name": "start_date",
+   "type": "date_picker",
+   "instructions": "未定なら空欄。空欄の間は「例年の時期」が表示され、トップの「次の行事」には出ない",
+   "required": 0,
+   "display_format": "Y年n月j日",
+   "return_format": "Ymd",
+   "first_day": 0
+  },
+  {
+   "key": "field_ok_ev_end",
+   "label": "今年の開催終了日",
+   "name": "end_date",
+   "type": "date_picker",
+   "instructions": "未定なら空欄。空欄の間は「例年の時期」が表示され、トップの「次の行事」には出ない",
+   "required": 0,
+   "display_format": "Y年n月j日",
+   "return_format": "Ymd",
+   "first_day": 0
+  },
+  {
+   "key": "field_ok_ev_season",
+   "label": "季節",
+   "name": "season",
+   "type": "select",
+   "instructions": "日付が未定のときの並び順に使う",
+   "required": 0,
+   "choices": {
+    "春": "春",
+    "夏": "夏",
+    "秋": "秋",
+    "冬": "冬"
+   },
+   "allow_null": 1,
+   "return_format": "value",
+   "ui": 0
+  },
+  {
+   "key": "field_ok_ev_usual",
+   "label": "例年の時期",
+   "name": "usual_period",
+   "type": "text",
+   "instructions": "日付が未定のときに表示",
+   "required": 0,
+   "placeholder": "例年4月29日〜5月5日"
+  },
+  {
+   "key": "field_ok_ev_hours",
+   "label": "開催時間",
+   "name": "hours",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "placeholder": "9:00〜17:00"
+  },
+  {
+   "key": "field_ok_ev_venue",
+   "label": "会場",
+   "name": "venue",
+   "type": "text",
+   "instructions": "",
+   "required": 1,
+   "placeholder": "大川内山一帯"
+  },
+  {
+   "key": "field_ok_ev_org",
+   "label": "主催／参加費",
+   "name": "organizer_fee",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "placeholder": "伊万里鍋島焼協同組合／入場無料"
+  },
+  {
+   "key": "field_ok_ev_over",
+   "label": "概要",
+   "name": "overview",
+   "type": "textarea",
+   "instructions": "",
+   "required": 1,
+   "rows": 6,
+   "new_lines": ""
+  },
+  {
+   "key": "field_ok_ev_lead",
+   "label": "一覧用の一言",
+   "name": "lead",
+   "type": "text",
+   "instructions": "年中行事一覧に出る短い説明（1〜2行）",
+   "required": 0
+  },
+  {
+   "key": "field_ok_ev_since",
+   "label": "始まった年",
+   "name": "since",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "placeholder": "2004年より"
+  },
+  {
+   "key": "field_ok_ev_ext",
+   "label": "公式サイト（任意）",
+   "name": "external_url",
+   "type": "url",
+   "instructions": "入れると一覧・トップからこのサイトへ直接飛ぶ（例：キャンドルクリスマス）",
+   "required": 0
+  },
+  {
+   "key": "field_ok_tab_ev_card",
+   "label": "一覧での見せ方",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_ev_style",
+   "label": "見せ方",
+   "name": "card_style",
+   "type": "radio",
+   "instructions": "",
+   "required": 0,
+   "choices": {
+    "format": "広報フォーマット（色地＋写真＋行事名の文字）",
+    "image": "写真・ポスターそのまま"
+   },
+   "default_value": "format",
+   "layout": "vertical",
+   "return_format": "value"
+  },
+  {
+   "key": "field_ok_ev_bg",
+   "label": "フォーマットの地色",
+   "name": "format_bg",
+   "type": "color_picker",
+   "instructions": "例：窯元市 #f7c9d6／風鈴市 #e1efd8",
+   "required": 0
+  },
+  {
+   "key": "field_ok_ev_title",
+   "label": "行事名の文字（SVG/PNG）",
+   "name": "format_title",
+   "type": "image",
+   "instructions": "広報フォーマットの縦書きタイトル。写真はアイキャッチ画像を使う",
+   "required": 0,
+   "return_format": "url",
+   "preview_size": "medium"
+  },
+  {
+   "key": "field_ok_tab_ev_plan",
+   "label": "企画内容（今年）",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_ev_p1t",
+   "label": "企画1 見出し",
+   "name": "plan_1_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "wrapper": {
+    "width": "35"
+   }
+  },
+  {
+   "key": "field_ok_ev_p1b",
+   "label": "企画1 本文",
+   "name": "plan_1_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": "",
+   "wrapper": {
+    "width": "65"
+   }
+  },
+  {
+   "key": "field_ok_ev_p2t",
+   "label": "企画2 見出し",
+   "name": "plan_2_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "wrapper": {
+    "width": "35"
+   }
+  },
+  {
+   "key": "field_ok_ev_p2b",
+   "label": "企画2 本文",
+   "name": "plan_2_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": "",
+   "wrapper": {
+    "width": "65"
+   }
+  },
+  {
+   "key": "field_ok_ev_p3t",
+   "label": "企画3 見出し",
+   "name": "plan_3_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "wrapper": {
+    "width": "35"
+   }
+  },
+  {
+   "key": "field_ok_ev_p3b",
+   "label": "企画3 本文",
+   "name": "plan_3_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": "",
+   "wrapper": {
+    "width": "65"
+   }
+  },
+  {
+   "key": "field_ok_ev_p4t",
+   "label": "企画4 見出し",
+   "name": "plan_4_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "wrapper": {
+    "width": "35"
+   }
+  },
+  {
+   "key": "field_ok_ev_p4b",
+   "label": "企画4 本文",
+   "name": "plan_4_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": "",
+   "wrapper": {
+    "width": "65"
+   }
+  },
+  {
+   "key": "field_ok_ev_p5t",
+   "label": "企画5 見出し",
+   "name": "plan_5_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "wrapper": {
+    "width": "35"
+   }
+  },
+  {
+   "key": "field_ok_ev_p5b",
+   "label": "企画5 本文",
+   "name": "plan_5_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": "",
+   "wrapper": {
+    "width": "65"
+   }
+  },
+  {
+   "key": "field_ok_ev_p6t",
+   "label": "企画6 見出し",
+   "name": "plan_6_title",
+   "type": "text",
+   "instructions": "",
+   "required": 0,
+   "wrapper": {
+    "width": "35"
+   }
+  },
+  {
+   "key": "field_ok_ev_p6b",
+   "label": "企画6 本文",
+   "name": "plan_6_text",
+   "type": "textarea",
+   "instructions": "",
+   "required": 0,
+   "rows": 3,
+   "new_lines": "",
+   "wrapper": {
+    "width": "65"
+   }
+  },
+  {
+   "key": "field_ok_tab_ev_ph",
+   "label": "写真",
+   "name": "",
+   "type": "tab",
+   "placement": "top",
+   "endpoint": 0
+  },
+  {
+   "key": "field_ok_ev_ph1",
+   "label": "写真1",
+   "name": "photo_1",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "33"
+   }
+  },
+  {
+   "key": "field_ok_ev_ph2",
+   "label": "写真2",
+   "name": "photo_2",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "33"
+   }
+  },
+  {
+   "key": "field_ok_ev_ph3",
+   "label": "写真3",
+   "name": "photo_3",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "33"
+   }
+  },
+  {
+   "key": "field_ok_ev_ph4",
+   "label": "写真4",
+   "name": "photo_4",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "33"
+   }
+  },
+  {
+   "key": "field_ok_ev_ph5",
+   "label": "写真5",
+   "name": "photo_5",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "33"
+   }
+  },
+  {
+   "key": "field_ok_ev_ph6",
+   "label": "写真6",
+   "name": "photo_6",
+   "type": "image",
+   "instructions": "",
+   "required": 0,
+   "return_format": "id",
+   "preview_size": "thumbnail",
+   "wrapper": {
+    "width": "33"
+   }
+  }
+ ],
+ "location": [
+  [
+   {
+    "param": "post_type",
+    "operator": "==",
+    "value": "annual-events"
+   }
+  ]
+ ],
+ "menu_order": 0,
+ "position": "acf_after_title",
+ "style": "seamless",
+ "label_placement": "left",
+ "instruction_placement": "field",
+ "hide_on_screen": [
+  "excerpt",
+  "discussion",
+  "comments",
+  "trackbacks",
+  "format",
+  "tags",
+  "send-trackbacks"
+ ],
+ "active": true,
+ "modified": 1795832550
+}
