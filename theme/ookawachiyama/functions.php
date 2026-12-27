@@ -338,3 +338,9 @@ add_filter('the_content', function ($c) {
 	if (!$id || get_post_status($id) !== 'publish') return $c;
 	return '<p>過去のお知らせです。2026–2027年の休館日は<a href="' . esc_url(get_permalink($id)) . '">こちら</a></p>' . $c;
 }, 20);
+
+// 休業中のオンラインショップ。ここにある店は、一覧・窯元ページでリンクを出さず「休業中」と案内する。再開したら行を消す
+function ok_shop_closed($url) {
+	$closed = ['ranzandaigo.theshop.jp' => 'https://ranzandaigo.theshop.jp/blog/2026/10/02/183711']; // 巒山窯・福岡大五窯（2026.10.2 発表、再開未定）
+	return $closed[(string) wp_parse_url((string) $url, PHP_URL_HOST)] ?? '';
+}

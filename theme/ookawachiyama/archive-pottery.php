@@ -10,6 +10,7 @@
   <?php while (have_posts()) : the_post();
     $id = get_the_ID();
     $shop = ok_field('shop_url', $id);
+    if (ok_shop_closed($shop)) $shop = '';
     $site = ok_field('site_url', $id);
     $hours = ok_field('hours', $id);
     $holiday = ok_field('holiday', $id);
