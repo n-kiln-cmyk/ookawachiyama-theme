@@ -283,3 +283,15 @@ add_action('template_redirect', function () {
 	$id = is_singular() && !is_preview() ? get_queried_object_id() : 0;
 	if (isset($broken[$id]) && false !== strpos((string) get_post_field('post_content', $id), '[weluka')) { wp_safe_redirect(home_url($broken[$id]), 302); exit; }
 }, 1);
+
+// 検索結果に出る説明文（一覧ページにはSEO用の入力欄がないため、テーマ側で出す）
+add_action('wp_head', function () {
+	$d = '';
+	if (is_post_type_archive('pottery')) {
+		$n = (int) $GLOBALS['wp_query']->post_count;
+		$d = '伊万里市大川内山の窯元' . ($n ? $n . '軒' : '') . 'の一覧です。鍋島藩窯の技を受け継ぐ窯元の営業時間・定休日・公式サイト・ショップを、窯元マップとともにご案内します。';
+	} elseif (is_post_type_archive('annual-events')) {
+		$d = '伊万里市大川内山の年中行事のご案内です。春の窯元市、夏の風鈴市、秋の鍋島藩窯秋祭り、冬のキャンドルクリスマスなど、一年の行事の日程と内容を掲載しています。';
+	}
+	if ($d) echo '<meta name="description" content="' . esc_attr($d) . '">' . "\n";
+}, 1);

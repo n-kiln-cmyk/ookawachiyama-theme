@@ -31,7 +31,7 @@ function ok_spot_text($p) {
     <div class="spots">
       <?php foreach ($posts as $p) : ?>
       <a class="spot" href="<?php echo esc_url(get_permalink($p)); ?>">
-        <?php echo has_post_thumbnail($p) ? get_the_post_thumbnail($p, 'medium_large', ['alt' => '']) : '<span class="noimg"></span>'; ?>
+        <?php echo has_post_thumbnail($p) ? get_the_post_thumbnail($p, 'medium_large', ['alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 640px) 120px, 200px']) : '<span class="noimg"></span>'; ?>
         <span class="t"><?php echo esc_html(get_the_title($p)); ?></span>
         <span class="d"><?php echo esc_html(ok_spot_text($p)); ?></span>
       </a>
